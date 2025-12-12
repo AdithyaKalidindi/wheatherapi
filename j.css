@@ -1,0 +1,162 @@
+/* ======== PREMIUM NEON BACKGROUND ======== */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+
+    background:
+        linear-gradient(120deg, rgba(0,0,0,0.6), rgba(0,0,0,0.2)),
+        url("./neon-city-futuristic-city-cyber-city-cyberpunk-cityscape-5k-3840x2160-8801.jpg") no-repeat center/cover;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: "Poppins", sans-serif;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Floating Neon Glow Circles */
+body::before {
+    content: "";
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    background: radial-gradient(circle, rgba(0,255,255,0.35), transparent 70%);
+    top: -80px;
+    left: -60px;
+    filter: blur(50px);
+    animation: float1 6s ease-in-out infinite alternate;
+}
+
+body::after {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, rgba(255,0,255,0.35), transparent 70%);
+    bottom: -70px;
+    right: -30px;
+    filter: blur(50px);
+    animation: float2 7s ease-in-out infinite alternate;
+}
+
+@keyframes float1 {
+    from { transform: translateY(0); }
+    to { transform: translateY(40px); }
+}
+
+@keyframes float2 {
+    from { transform: translateY(0); }
+    to { transform: translateY(-40px); }
+}
+
+/* ======= NEON RAIN EFFECT ======= */
+
+
+@keyframes rainMove {
+    from { background-position: 0 0; }
+    to { background-position: -20px 40px; }
+}
+
+/* ======= NEON GLOW UNDER SCREEN ======= */
+.neon-reflect {
+    position: fixed;
+    width: 100%;
+    height: 150px;
+    bottom: 0;
+    background: linear-gradient(to top, rgba(0,255,255,0.35), transparent);
+    filter: blur(30px);
+}
+
+/* ======= LABEL WITH NEON SHADOW ======= */
+label {
+    margin-top: 60px;
+    font-size: 22px;
+    font-weight: 600;
+    text-shadow: 0 0 12px cyan, 0 0 20px cyan;
+}
+
+/* ======= NEON INPUT ======= */
+input {
+    margin-top: 12px;
+    padding: 12px 16px;
+    width: 260px;
+    border-radius: 15px;
+
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(0,255,255,0.6);
+    backdrop-filter: blur(12px);
+
+    color: cyan;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s ease;
+
+    text-shadow: 0 0 10px cyan;
+}
+
+input:focus {
+    border-color: #00eaff;
+    box-shadow: 0 0 20px cyan;
+    transform: scale(1.05);
+}
+
+/* ======= NEON BUTTON ======= */
+button {
+    margin-top: 18px;
+    padding: 12px 35px;
+
+    background: rgba(0,255,255,0.15);
+    border: 2px solid cyan;
+    border-radius: 15px;
+
+    color: white;
+    font-size: 17px;
+    letter-spacing: 1px;
+    cursor: pointer;
+
+    text-shadow: 0 0 8px cyan;
+    box-shadow: 0 0 15px cyan;
+
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: rgba(0,255,255,0.35);
+    box-shadow: 0 0 25px cyan, 0 0 40px cyan;
+    transform: translateY(-3px) scale(1.08);
+}
+
+/* ======= WEATHER RESULT NEON CARD ======= */
+body > div:not(.rain):not(.neon-reflect) {
+    margin-top: 25px;
+    padding: 25px;
+    width: 330px;
+
+    background: rgba(255,255,255,0.10);
+    border-radius: 25px;
+
+    border: 2px solid rgba(0,255,255,0.7);
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 0 20px cyan,
+        inset 0 0 25px rgba(0,255,255,0.4),
+        0 0 40px rgba(0,255,255,0.3);
+
+    animation: neonFade 0.7s ease;
+}
+
+@keyframes neonFade {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h3 {
+    margin: 12px 0;
+    font-weight: 600;
+    color: #e0ffff;
+    text-shadow: 0 0 12px cyan, 0 0 18px cyan;
+}
